@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arknights: Endfield - Play Free Now</title>
+    <meta name="description" content="Your squad. Your factory. Your world. Real-time combat meets base building. Free to play.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #FF4655;
+            --primary-dark: #FF2A3D;
+            --secondary: #00D4AA;
+            --dark-base: #0A0A0F;
+            --card-surface: #14141B;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --glow: #7B61FF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-base);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utility */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 320px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(255, 70, 85, 0.4);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 12px rgba(255, 70, 85, 0.3);
+        }
+
+        .btn-primary::after {
+            content: '→';
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+            height: 48px;
+            background: transparent;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-base);
+            border-color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(10, 10, 15, 0.3) 0%, 
+                rgba(10, 10, 15, 0.6) 50%,
+                rgba(10, 10, 15, 0.95) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .hero-subhead {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            margin-bottom: 16px;
+        }
+
+        .hero-micro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 12px;
+        }
+
+        .hero-micro span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.6;
+        }
+
+        .scroll-cue svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Sticky Bar */
+        .sticky-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-out;
+        }
+
+        .sticky-bar.visible {
+            transform: translateY(0);
+        }
+
+        .sticky-logo {
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sticky-btn {
+            height: 40px;
+            padding: 0 20px;
+            font-size: 14px;
+            max-width: none;
+            width: auto;
+        }
+
+        /* Visual Proof Section */
+        .visual-proof {
+            padding: 60px 0;
+            background: var(--dark-base);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 0 20px 20px;
+            margin: 0 -20px;
+            scrollbar-width: none;
+        }
+
+        .gallery::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-card {
+            flex: 0 0 85%;
+            scroll-snap-align: center;
+            background: var(--card-surface);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/9;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+            background: var(--card-surface);
+        }
+
+        .features-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 70, 85, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .feature-text p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* FOMO Section */
+        .fomo {
+            padding: 60px 0;
+            background: var(--dark-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fomo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80') center/cover;
+            opacity: 0.1;
+            filter: blur(20px);
+        }
+
+        .fomo-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+            border: 1px solid rgba(0, 212, 170, 0.3);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .fomo h2 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 16px 0;
+            text-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
+        }
+
+        .fomo-avatars {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .avatar-stack {
+            display: flex;
+            margin-left: -8px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid var(--dark-base);
+            background: linear-gradient(135deg, var(--glow), var(--primary));
+            margin-left: -8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .fomo-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .fomo-text p {
+            margin-bottom: 8px;
+        }
+
+        /* Player Match Section */
+        .player-match {
+            padding: 60px 0;
+            background: var(--card-surface);
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 32px 0;
+        }
+
+        .match-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .match-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .match-check {
+            width: 24px;
+            height: 24px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-base);
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .match-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Risk Reversal */
+        .risk {
+            padding: 60px 0;
+            background: var(--dark-base);
+            text-align: center;
+        }
+
+        .trust-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .badge-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .final-cta {
+            margin-top: 40px;
+        }
+
+        .final-cta .btn-primary {
+            height: 64px;
+            font-size: 18px;
+            max-width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 0;
+            background: var(--card-surface);
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(255, 70, 85, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: subtle-bounce 5s infinite;
+            border: none;
+            color: white;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        .fab svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .fab-text {
+            position: absolute;
+            right: 64px;
+            background: white;
+            color: var(--dark-base);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .fab:hover .fab-text {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 212, 170, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 212, 170, 0);
+            }
+        }
+
+        @keyframes subtle-bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+            }
+            
+            .hero h1 {
+                font-size: 56px;
+            }
+            
+            .gallery-card {
+                flex: 0 0 60%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Bar -->
+    <div class="sticky-bar" id="stickyBar">
+        <div class="sticky-logo">ENDFIELD</div>
+        <a href="#install" class="btn-primary sticky-btn">GET FREE →</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&q=80" alt="Arknights Endfield gameplay">
+        </div>
+        <div class="hero-overlay"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1>YOUR SQUAD.<br>YOUR FACTORY.<br>YOUR WORLD.</h1>
+                <p class="hero-subhead">Real-time combat meets base building. Finally.</p>
+                
+                <a href="#install" class="btn-primary hero-cta">GET FREE NOW</a>
+                
+                <div class="hero-micro">
+                    <span>🛡️ No credit card</span>
+                    <span>⚡ 2 min install</span>
+                    <span>⭐ 4.8★ (127K)</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-cue">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- Visual Proof -->
+    <section class="visual-proof">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>SEE THE COMBAT</h2>
+                <p>4-player co-op. Massive bosses. Zero loading.</p>
+            </div>
+        </div>
+        
+        <div class="gallery reveal">
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?w=800&q=80" alt="Squad combat">
+                <div class="gallery-label">SQUAD COMBAT</div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Base building">
+                <div class="gallery-label">BUILD AUTOMATED</div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80" alt="Exploration">
+                <div class="gallery-label">EXPLORE FREE</div>
+            </div>
+        </div>
+        
+        <div class="gallery-dots reveal">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        
+        <div class="container" style="text-align: center; margin-top: 24px;">
+            <a href="#install" class="btn-secondary reveal">SHOW ME MORE →</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>WHAT YOU GET</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <div class="feature-icon">⚔️</div>
+                    <div class="feature-text">
+                        <h3>REAL-TIME ACTION</h3>
+                        <p>No turn-based. Full control.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item reveal">
+                    <div class="feature-icon">🏭</div>
+                    <div class="feature-text">
+                        <h3>BASE BUILDING</h3>
+                        <p>Automate everything. Watch it run.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item reveal">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-text">
+                        <h3>OPEN EXPLORATION</h3>
+                        <p>Glide, climb, discover.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#install" class="btn-primary reveal">START PLAYING →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOMO Block -->
+    <section class="fomo">
+        <div class="container">
+            <div class="fomo-content reveal">
+                <div class="live-badge">
+                    <div class="live-dot"></div>
+                    SEASON EVENT ACTIVE
+                </div>
+                
+                <h2>PLAYERS JOINING NOW</h2>
+                
+                <div class="counter" id="playerCounter">47,291</div>
+                
+                <div class="fomo-avatars">
+                    <div class="avatar-stack">
+                        <div class="avatar">A</div>
+                        <div class="avatar">K</div>
+                        <div class="avatar">R</div>
+                        <div class="avatar">+</div>
+                    </div>
+                </div>
+                
+                <div class="fomo-text">
+                    <p>🔥 New characters drop this week</p>
+                    <p>⏰ Limited rewards ending soon</p>
+                </div>
+                
+                <a href="#install" class="btn-primary">JOIN THEM NOW →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Match -->
+    <section class="player-match">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>YOUR TYPE OF GAME</h2>
+                <p>If you liked these, you'll love this</p>
+            </div>
+            
+            <div class="match-grid reveal">
+                <div class="match-item">
+                    <div class="match-check">✓</div>
+                    <div class="match-name">Genshin Impact</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-check">✓</div>
+                    <div class="match-name">Honkai Star Rail</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-check">✓</div>
+                    <div class="match-name">Tower of Fantasy</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-check">✓</div>
+                    <div class="match-name">Blue Archive</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#install" class="btn-secondary reveal">PLAY FREE →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Reversal -->
+    <section class="risk" id="install">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>ZERO RISK.<br>ALL REWARD.</h2>
+            </div>
+            
+            <div class="trust-badges reveal">
+                <div class="badge">
+                    <div class="badge-icon">🛡️</div>
+                    <span>FREE TO START</span>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">🔄</div>
+                    <span>UNINSTALL ANYTIME</span>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">⭐</div>
+                    <span>4.8★ RATING (127K)</span>
+                </div>
+            </div>
+            
+            <div class="final-cta reveal">
+                <a href="https://apps.apple.com" class="btn-primary" onclick="trackInstall()">GET IT NOW →</a>
+                <p style="color: var(--text-secondary); font-size: 12px; margin-top: 16px;">
+                    Available on iOS & Android • Rated T for Teen
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Support</a>
+            </div>
+            <p class="footer-text">
+                © 2025 Hypergryph. All rights reserved.<br>
+                This is an affiliate pre-lander. Not the official site.
+            </p>
+            <a href="https://apps.apple.com" class="btn-secondary" style="max-width: 200px;" onclick="trackInstall()">INSTALL FREE →</a>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="scrollToInstall()" aria-label="Install now">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <span class="fab-text">GET FREE NOW</span>
+    </button>
+
+    <script>
+        // Sticky bar visibility
+        const stickyBar = document.getElementById('stickyBar');
+        let lastScroll = 0;
+        
+        setTimeout(() => {
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 100) {
+                    stickyBar.classList.add('visible');
+                } else {
+                    stickyBar.classList.remove('visible');
+                }
+                lastScroll = currentScroll;
+            });
+        }, 2000);
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Live counter animation
+        const counter = document.getElementById('playerCounter');
+        let baseCount = 47291;
+        
+        setInterval(() => {
+            const change = Math.floor(Math.random() * 36) + 12;
+            baseCount += change;
+            counter.textContent = baseCount.toLocaleString();
+            
+            // Flash effect
+            counter.style.color = '#00ffcc';
+            setTimeout(() => {
+                counter.style.color = '';
+            }, 200);
+        }, 3000);
+
+        // Gallery dots sync
+        const gallery = document.querySelector('.gallery');
+        const dots = document.querySelectorAll('.dot');
+        
+        gallery.addEventListener('scroll', () => {
+            const scrollLeft = gallery.scrollLeft;
+            const cardWidth = gallery.querySelector('.gallery-card').offsetWidth + 12;
+            const index = Math.round(scrollLeft / cardWidth);
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        });
+
+        // Smooth scroll to install
+        function scrollToInstall() {
+            document.getElementById('install').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Track install clicks
+        function trackInstall() {
+            // Facebook Pixel
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'InitiateCheckout');
+            }
+            // Google Analytics
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'prelander_cta_click', {
+                    'event_category': 'conversion',
+                    'event_label': 'install_button'
+                });
+            }
+        }
+
+        // Auto-scroll gallery
+        let scrollInterval;
+        function autoScroll() {
+            const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+            if (gallery.scrollLeft >= maxScroll) {
+                gallery.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                gallery.scrollBy({ left: gallery.querySelector('.gallery-card').offsetWidth + 12, behavior: 'smooth' });
+            }
+        }
+        
+        scrollInterval = setInterval(autoScroll, 4000);
+        
+        gallery.addEventListener('touchstart', () => {
+            clearInterval(scrollInterval);
+        });
+        
+        gallery.addEventListener('touchend', () => {
+            scrollInterval = setInterval(autoScroll, 4000);
+        });
+
+        // Button ripple effect
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                    position: absolute;
+                    background: rgba(255,255,255,0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                    left: ${x}px;
+                    top: ${y}px;
+                    width: 100px;
+                    height: 100px;
+                    margin-left: -50px;
+                    margin-top: -50px;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
